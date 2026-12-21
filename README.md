@@ -21,3 +21,8 @@ navegador de cada persona; el menú de cada app tiene "Exportar copia" e "Import
 - Al publicar: ajustar `herramientas` en `_comun/pirpinto.js` (CONFIG) a la dirección del índice y volver a armar.
 - Si se publica en GitHub Pages, el archivo `.nojekyll` tiene que ir en la raíz.
 - Fuentes: Inter y JetBrains Mono (licencia OFL). QR: qrcode-generator (MIT).
+
+## Derechos
+
+© 2026 Pirpinto. Todos los derechos reservados. El código se puede ver, pero no se puede copiar ni reutilizar sin permiso. La marca, el nombre y los logos de Pirpinto y de cada herramienta no se pueden usar sin autorización.
+Las fuentes Inter y JetBrains Mono tienen licencia SIL OFL 1.1 y la librería qrcode-generator, licencia MIT; cada una conserva su propia licencia.
