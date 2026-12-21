@@ -1,0 +1,27 @@
+import { cargar, escribir, ok, fin } from './harness.mjs';
+const { w, d, errores } = await cargar('comisiones');
+ok(!errores.length, 'sin errores de JS ' + errores.join('\n'));
+ok(d.querySelector('.barra .nombre')?.textContent.startsWith('comisiones'), 'barra con nombre');
+ok(d.querySelector('.pie img'), 'pie con logo');
+const C = w.Comisiones;
+ok(Math.abs(C.cobrarPara(10000, { tasa: 6.29, iva: false }, 0) - 10671.22) < 0.006, 'cobrar para recibir 10000 al 6,29%');
+ok(Math.abs(C.cobrarPara(10000, { tasa: 5, iva: true }, 0) - 10000 / (1 - 0.0605)) < 0.01, 'IVA sobre comisión');
+ok(C.cobrarPara(10000, { tasa: 6.29 }, 100) === 10700, 'redondeo a 100');
+escribir(w, d.getElementById('monto'), '10.000');
+const filas = d.querySelectorAll('#resultados li');
+ok(filas.length === 6, '6 medios en resultado: ' + filas.length);
+ok(/10\.671/.test(d.querySelector('#resultados').textContent), 'muestra 10.671');
+ok(!d.getElementById('acc-compartir').hidden, 'botones de compartir visibles');
+const radio = d.querySelector('input[name=modo][value=cobrar]'); radio.checked = true; radio.dispatchEvent(new w.Event('change'));
+ok(/9\.371/.test(d.querySelector('#resultados').textContent), 'modo cobrar: queda 9.371');
+ok(d.getElementById('redondeo').closest('.campo').hidden, 'redondeo oculto en modo cobrar');
+// editar tasa
+const t = d.querySelector('.medio-ed:last-child input[data-c=tasa]'); escribir(w, t, '10');
+ok(/9\.000/.test(d.querySelector('#resultados').textContent), 'cambiar tasa recalcula');
+ok(JSON.parse(w.localStorage.getItem('pirpinto:comisiones:medios')).at(-1).tasa === 10, 'se guarda la tasa');
+ok(/Calculado con Comisiones/.test(C.textoParaCompartir(C.calcular())), 'texto para compartir');
+d.getElementById('b-agregar').click();
+ok(d.querySelectorAll('.medio-ed').length === 7, 'agregar medio');
+d.getElementById('p-menu').click();
+ok(d.querySelector('dialog[open] .menu-lista'), 'menú abre');
+fin();

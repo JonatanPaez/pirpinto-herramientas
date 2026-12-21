@@ -1,0 +1,29 @@
+/* Vencimientos: estilos propios */
+.pestanas button{padding:12px 10px}
+.alerta{border-radius:var(--radio);padding:12px 14px;margin:0 0 14px;background:var(--aviso-bg);border:1px solid var(--linea);font-size:.98rem}
+.alerta.urgente{border-left:6px solid var(--mal)}
+.alerta:not(.urgente){border-left:6px solid var(--sol)}
+#resumen{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:12px}
+@media (min-width:560px){#resumen{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#resumen .hay{background:var(--noche);color:#fff}
+#resumen .hay span{color:var(--cel-2)}
+.buscar{margin:0}
+.grupo h2 .cuenta{display:inline-block;min-width:1.7em;padding:0 .45em;border-radius:999px;background:var(--bg);color:var(--suave);font-size:.85rem;text-align:center;vertical-align:middle}
+.g-vencidos{border-left:6px solid var(--mal)}
+.g-semana{border-left:6px solid var(--sol)}
+.items > li,#h-lista > li,#ultimos > li{flex-wrap:wrap;align-items:flex-start}
+.items .crece,#h-lista .crece,#ultimos .crece{flex:1 1 60%}
+.items strong,#h-lista strong,#ultimos strong{display:block;overflow-wrap:anywhere}
+.lista .sub{overflow-wrap:anywhere}
+.acc-item{display:flex;width:100%;justify-content:flex-end;align-items:center;gap:4px;margin-top:2px}
+.acc-item .btn.chico{min-height:44px;margin-right:auto}
+.atajos{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.atajos .btn{flex:1 1 auto;min-height:44px}
+.campo span small{font-weight:400;color:var(--suave)}
+.con-sufijo > input{padding-right:52px}
+.filtro{margin:12px 0 0}
+#h-resumen{margin-bottom:0}
+.motivos{border:0;padding:0;margin:0 0 12px}
+.motivos legend{font-weight:600;font-size:.92rem;padding:0;margin-bottom:4px}
+input[type=date]{appearance:none;-webkit-appearance:none;text-align:left}
+.btn{white-space:normal;text-align:center;line-height:1.2;padding-top:6px;padding-bottom:6px}

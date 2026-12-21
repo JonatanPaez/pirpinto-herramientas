@@ -1,0 +1,108 @@
+/* Recetas de pirpinto */
+.ejemplo-aviso{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:14px}
+.ejemplo-aviso p{margin:0;flex:1 1 240px}
+.buscador{margin-top:4px}
+.error{color:var(--mal);font-weight:600;font-size:.92rem;margin:0}
+.error:empty{display:none}
+.grupo{font-size:.95rem;margin:14px 0 2px;color:var(--suave)}
+.grupo:first-child{margin-top:0}
+.grupo .sub{font-weight:400}
+
+/* Filas tocables (insumos, recetas, buscador) */
+.lista > li:has(> .item-btn){padding:0}
+.item-btn{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:10px 4px;background:none;border:0;border-radius:10px;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.item-btn:hover{background:var(--bg)}
+.item-btn:focus-visible{outline:3px solid var(--celeste);outline-offset:-2px}
+.item-btn:disabled{cursor:not-allowed;opacity:.6}
+.item-btn .crece{flex:1}
+.item-btn strong{font-weight:600}
+.item-btn .sub{display:block;color:var(--suave);font-size:.85rem}
+.item-btn .sub.viejo{color:var(--ink);font-weight:600}
+.item-btn .sub.viejo::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--sol);margin-right:6px;vertical-align:middle}
+.precio-base{flex:none;text-align:right;font-weight:600;font-variant-numeric:tabular-nums;max-width:45%}
+.precio-base .cifra{font-size:1.35rem;display:block}
+.precio-base small{display:block;color:var(--suave);font-weight:400;font-size:.78rem}
+.avisos{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.etiqueta{vertical-align:1px}
+
+/* Editor de receta */
+.volver{margin:0 0 12px}
+.volver .btn{flex:0 0 auto}
+.opcional{font-weight:400;color:var(--suave);font-size:.85rem}
+.lineas > li.linea{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px;gap:6px 8px;align-items:center}
+.lineas > li.linea.con-por{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr) 44px}
+.linea .linea-nombre{grid-column:1/-1}
+.linea .linea-nombre strong{font-weight:600}
+.linea .linea-nombre .sub{display:block;color:var(--suave);font-size:.86rem}
+.linea .problema{display:block;color:var(--mal);font-size:.86rem;font-weight:600}
+.linea .problema:empty{display:none}
+.linea.mal input,.linea.mal select{border-color:var(--mal)}
+.linea select{padding-left:8px;padding-right:4px}
+@media (min-width:600px){
+  .lineas > li.linea{grid-template-columns:minmax(0,2fr) 110px 120px 44px}
+  .lineas > li.linea.con-por{grid-template-columns:minmax(0,2fr) 100px 110px 130px 44px}
+  .linea .linea-nombre{grid-column:auto}
+}
+.problemas{margin:0 0 12px;padding:10px 12px 10px 30px;border-radius:10px;border:1.5px solid var(--mal);color:var(--ink);font-size:.92rem}
+.problemas li{margin:2px 0}
+#e-resultado .resumen{margin-bottom:10px}
+#e-resultado .destacado strong{font-size:1.5rem}
+.probar{margin-top:14px}
+.prueba{font-size:1.02rem;margin:4px 0 8px}
+.prueba:empty{display:none}
+.barra-resultado{position:sticky;bottom:0;z-index:5;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--noche);color:#fff;border-radius:12px;padding:10px 14px;margin-top:6px;box-shadow:0 -4px 16px rgba(11,31,58,.18);font-size:.88rem}
+.barra-resultado span{color:var(--cel-2)}
+.barra-resultado b{font-weight:400}
+.barra-resultado strong{color:#fff;font-size:1.05rem;margin-left:4px}
+
+/* Diálogos */
+.subir-lista{max-height:38vh;overflow-y:auto;margin:10px 0;border:1px solid var(--linea);border-radius:10px;padding:0 10px}
+.subir-lista .check{width:100%}
+.subir-lista .prev{font-size:.88rem;color:var(--suave);text-align:right}
+.acciones.elegir{margin-top:0}
+.acciones.elegir .btn{flex:0 0 auto}
+.elegir-lista{max-height:48vh;overflow-y:auto;margin:0 -4px}
+.elegir-lista .sub{flex:none;max-width:45%;text-align:right}
+.calc-insumo{font-weight:600;color:var(--ink);margin-top:-4px}
+.calc-insumo:empty{display:none}
+
+/* Ficha */
+.ficha-card{border:1px solid var(--linea);border-radius:12px;padding:16px;background:var(--bg)}
+.ficha-card h3{font-size:1.4rem;margin:0 0 2px}
+.ficha-card .sub{color:var(--suave);margin-bottom:12px}
+.ficha-card .resumen{margin-bottom:12px}
+.ficha-card .resumen > div{background:var(--panel)}
+.ficha-card .resumen > div.destacado{background:var(--noche)}
+.ficha-tag{font:700 .78rem var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--suave);margin-bottom:6px}
+.ficha-card tr.sep th{padding-top:14px;color:var(--ink)}
+.ficha-card tfoot td{font-weight:600}
+.ficha-card tr.total td{font-weight:700;border-top:2px solid var(--cel-2)}
+.ficha-card.cliente{text-align:center;padding:24px 16px}
+.ficha-card.cliente .cifra{font-size:2.4rem;margin:8px 0}
+.ficha-card.cliente .cifra small{font-size:1rem;font-weight:400;color:var(--suave)}
+
+@media print{
+  .ejemplo-aviso{display:none!important}
+  .impresion{font-size:12pt;color:#000}
+  .impresion .ficha-card{border:0;background:#fff;padding:0}
+  .impresion .resumen > div,.impresion .resumen > div.destacado{background:#fff!important;color:#000;border:1px solid #999}
+  .impresion .destacado span{color:#333!important}
+  .impresion th,.impresion td{border-bottom:1px solid #bbb}
+  .pie-impresion{margin-top:18px;font-size:10pt;color:#333}
+}
+
+/* Selector de dos opciones (igual al de comisiones) */
+.modo{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border-radius:12px;padding:4px;margin-bottom:14px}
+.modo label{position:relative;cursor:pointer}
+.modo input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.modo span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;border-radius:9px;font-weight:600;color:var(--suave);padding:0 6px}
+.modo input:checked + span{background:var(--noche);color:#fff}
+.modo input:focus-visible + span{outline:3px solid var(--sol);outline-offset:1px}
+@media (prefers-color-scheme:dark){.modo input:checked + span{background:var(--acento);color:var(--acento-ink)}}
+@media (max-width:599px){
+  .lineas > li.linea.con-por{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}
+  .con-por select[data-l=por]{grid-column:1/3;grid-row:3}
+  .con-por [data-a=quitar]{grid-column:3;grid-row:2}
+}
+/* Objetivos táctiles de 44 px también en los botones chicos */
+.btn.chico{min-height:44px}

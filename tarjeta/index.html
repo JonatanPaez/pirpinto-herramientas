@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tarjeta de pirpinto: tu tarjeta digital con QR</title>
+<meta name="description" content="Armá gratis la tarjeta digital de tu negocio: WhatsApp, Instagram, dirección y alias en un link y un QR. Sin registro y sin internet.">
+<meta name="theme-color" content="#0B1F3A">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="comun/pirpinto.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main>
+  <!-- Mis datos -->
+  <section id="datos" class="no-imprimir" aria-label="Mis datos" hidden>
+    <div class="panel">
+      <div class="panel-titulo"><h2>Tu negocio</h2></div>
+      <div id="f-negocio"></div>
+      <div class="campo">
+        <span id="l-logo">Logo</span>
+        <div class="logo-ed">
+          <div class="logo-vista" id="logo-vista" aria-hidden="true"></div>
+          <div class="acciones">
+            <button class="btn sec chico" id="b-logo" type="button" aria-describedby="l-logo">Subir logo</button>
+            <button class="btn peligro chico" id="b-sin-logo" type="button" hidden>Quitar logo</button>
+          </div>
+        </div>
+        <small>Se achica solo. El logo aparece en tu tarjeta y en la imagen, pero no viaja en el link (pesa mucho).</small>
+      </div>
+      <fieldset class="campo colores">
+        <legend>Color de tu tarjeta</legend>
+        <div class="colores-in" id="colores"></div>
+      </fieldset>
+    </div>
+    <div class="panel">
+      <div class="panel-titulo"><h2>Contacto</h2></div>
+      <div id="f-contacto"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-titulo"><h2>Dónde y cuándo</h2></div>
+      <div id="f-donde"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-titulo"><h2>Para cobrar</h2></div>
+      <div id="f-cobro"></div>
+    </div>
+    <p class="ayuda centrado">Todo se guarda solo en este celular mientras escribís.</p>
+    <div class="acciones"><button class="btn ancho" type="button" data-ir="tarjeta">Ver mi tarjeta</button></div>
+  </section>
+
+  <!-- Mi tarjeta -->
+  <section id="tarjeta" class="no-imprimir" aria-label="Mi tarjeta" hidden>
+    <div id="vista-tarjeta"></div>
+    <div class="panel" id="panel-qr">
+      <div class="panel-titulo"><h2>Tu QR</h2></div>
+      <div id="qr-destino-1"></div>
+      <div class="qr-caja" id="qr-1"></div>
+    </div>
+    <div class="panel" id="panel-link">
+      <div class="panel-titulo"><h2>Link de tu tarjeta</h2></div>
+      <p class="ayuda">Cualquiera que lo abra ve tu tarjeta, sin instalar nada. Si cambiás tus datos, volvé a mandar el link nuevo.</p>
+      <div class="acciones">
+        <button class="btn" id="b-link-wa" type="button"></button>
+        <button class="btn sec" id="b-link-copiar" type="button"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Imágenes -->
+  <section id="imagenes" class="no-imprimir" aria-label="Imágenes" hidden>
+    <div class="panel">
+      <div class="panel-titulo"><h2>Imagen para estados</h2></div>
+      <p class="ayuda">Una imagen de 1080 × 1350 para estados de WhatsApp o para Instagram, con tus datos y tu QR.</p>
+      <div id="qr-destino-2"></div>
+      <div class="img-vista" id="img-vista"><p class="vacio">Preparando la imagen…</p></div>
+      <div class="acciones">
+        <button class="btn" id="b-img" type="button"></button>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-titulo"><h2>Cartel para imprimir</h2></div>
+      <p class="ayuda">Una hoja A4 con tu QR bien grande para pegar en el mostrador o la vidriera. Al imprimir podés elegir "Guardar como PDF".</p>
+      <div class="acciones">
+        <button class="btn sec" id="b-imprimir" type="button"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modo visitante (link compartido) -->
+  <section id="visitante" class="no-imprimir" aria-label="Tarjeta" hidden></section>
+
+  <!-- Cartel A4 -->
+  <div class="solo-impresion" id="cartel"></div>
+</main>
+<script src="comun/vendor/qrcode.js"></script>
+<script src="comun/pirpinto.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

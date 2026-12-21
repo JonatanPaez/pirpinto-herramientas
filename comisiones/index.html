@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Comisiones de pirpinto: cuánto cobrar para recibir lo que querés</title>
+<meta name="description" content="Calculadora gratis de comisiones de Mercado Pago, QR, débito y crédito. Poné cuánto querés recibir y te dice cuánto cobrar. Funciona sin internet.">
+<meta name="theme-color" content="#0B1F3A">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="comun/pirpinto.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main>
+  <section class="panel" aria-labelledby="t-calc">
+    <h2 id="t-calc" class="sr">Calcular</h2>
+    <div class="modo" role="radiogroup" aria-label="Qué querés calcular">
+      <label><input type="radio" name="modo" value="recibir" checked><span>Quiero recibir</span></label>
+      <label><input type="radio" name="modo" value="cobrar"><span>Voy a cobrar</span></label>
+    </div>
+    <label class="campo monto">
+      <span id="l-monto">¿Cuánto querés que te quede?</span>
+      <div class="con-prefijo"><i>$</i><input id="monto" inputmode="decimal" autocomplete="off" placeholder="10.000" aria-describedby="l-monto"></div>
+    </label>
+    <label class="campo">
+      <span>Redondear el precio para arriba</span>
+      <select id="redondeo">
+        <option value="0">Sin redondear</option>
+        <option value="10">A $10</option>
+        <option value="50">A $50</option>
+        <option value="100">A $100</option>
+        <option value="500">A $500</option>
+      </select>
+    </label>
+  </section>
+
+  <section class="panel" aria-labelledby="t-res">
+    <div class="panel-titulo"><h2 id="t-res">Resultado</h2></div>
+    <ul class="lista resultados" id="resultados"><li><p class="vacio">Ingresá un monto para ver cuánto cobrar con cada medio.</p></li></ul>
+    <div class="acciones" id="acc-compartir" hidden>
+      <button class="btn" id="b-wa" type="button"></button>
+      <button class="btn sec" id="b-copiar" type="button"></button>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="t-medios">
+    <div class="panel-titulo"><h2 id="t-medios">Tus medios de cobro</h2></div>
+    <p class="nota">Las comisiones cambian seguido y dependen de tu cuenta. Las de ejemplo salen de una nota de iProUP de enero de 2026 y no dicen si incluyen IVA. Revisalas en tu app de cobro y cambialas acá.</p>
+    <div id="medios"></div>
+    <div class="acciones">
+      <button class="btn sec" id="b-agregar" type="button"></button>
+      <button class="btn sec" id="b-ejemplo" type="button">Volver a los valores de ejemplo</button>
+    </div>
+  </section>
+
+  <section class="panel ayuda-panel">
+    <h2>Cómo se calcula</h2>
+    <p>Si te cobran una comisión del 6,29%, te queda el 93,71% de lo que cobrás. Para recibir $10.000 tenés que cobrar $10.000 ÷ 0,9371 = $10.671. Sumarle el 6,29% a $10.000 no alcanza: daría $10.629 y te quedarían $9.961.</p>
+    <p>Si tu proveedor cobra la comisión más IVA, tildá <strong>+ IVA</strong> y la cuenta usa la comisión por 1,21.</p>
+  </section>
+</main>
+<script src="comun/pirpinto.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

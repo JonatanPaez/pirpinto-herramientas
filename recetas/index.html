@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Recetas de pirpinto: cuánto te cuesta y a cuánto venderlo</title>
+<meta name="description" content="Costeo de recetas gratis para pastelería, panadería y viandas: cargá tus insumos, armá tus recetas y sabé el costo y el precio sugerido por porción. Funciona sin internet.">
+<meta name="theme-color" content="#0B1F3A">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="comun/pirpinto.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main>
+  <div class="nota ejemplo-aviso no-imprimir" id="aviso-ejemplo" hidden>
+    <p><strong>Estás viendo un ejemplo.</strong> La torta y sus precios son inventados para mostrarte cómo funciona: no son precios reales. Cambiá los precios por los tuyos o borrá el ejemplo y empezá con lo tuyo.</p>
+    <button class="btn sec chico" id="b-borrar-ejemplo" type="button">Borrar el ejemplo</button>
+  </div>
+
+  <!-- Insumos -->
+  <section id="insumos" aria-labelledby="t-insumos">
+    <div class="panel">
+      <div class="panel-titulo"><h2 id="t-insumos">Tus insumos</h2></div>
+      <p class="ayuda">Cargá lo que comprás (ingredientes y packaging) con el precio que pagaste y cuánto trae. Cuando cambie un precio, actualizalo acá y todas tus recetas se recalculan solas.</p>
+      <label class="campo buscador">
+        <span class="sr">Buscar insumo</span>
+        <input id="buscar-insumo" type="search" placeholder="Buscar insumo" autocomplete="off" aria-label="Buscar insumo">
+      </label>
+      <div class="acciones">
+        <button class="btn" id="b-nuevo-insumo" type="button"></button>
+        <button class="btn sec" id="b-subir" type="button"></button>
+      </div>
+    </div>
+    <div class="panel" id="lista-insumos-panel">
+      <div id="lista-insumos"></div>
+    </div>
+  </section>
+
+  <!-- Recetas -->
+  <section id="recetas" aria-labelledby="t-recetas">
+    <div id="vista-lista">
+      <div class="panel">
+        <div class="panel-titulo"><h2 id="t-recetas">Tus recetas</h2></div>
+        <p class="ayuda">Tocá una receta para ver y cambiar sus ingredientes, costos y ganancia.</p>
+        <div class="acciones"><button class="btn" id="b-nueva-receta" type="button"></button></div>
+      </div>
+      <div class="panel"><ul class="lista lista-recetas" id="lista-recetas"></ul></div>
+    </div>
+    <div id="vista-editor" hidden></div>
+  </section>
+
+  <!-- Ficha -->
+  <section id="ficha" aria-labelledby="t-ficha">
+    <div class="panel no-imprimir">
+      <div class="panel-titulo"><h2 id="t-ficha">Ficha de la receta</h2></div>
+      <div id="ficha-controles">
+        <label class="campo"><span>Receta</span><select id="ficha-receta"></select></label>
+        <div class="modo" role="radiogroup" aria-label="Para quién es la ficha">
+          <label><input type="radio" name="ficha-modo" value="vos" checked><span>Para vos</span></label>
+          <label><input type="radio" name="ficha-modo" value="cliente"><span>Para el cliente</span></label>
+        </div>
+        <p class="nota" id="ficha-nota"></p>
+      </div>
+      <p class="vacio" id="ficha-vacia" hidden>Todavía no tenés recetas. Armá una en la pestaña Recetas.</p>
+    </div>
+    <div class="panel no-imprimir" id="ficha-vista-panel">
+      <div id="ficha-vista"></div>
+      <div class="acciones">
+        <button class="btn" id="b-ficha-imagen" type="button"></button>
+        <button class="btn sec" id="b-ficha-imprimir" type="button"></button>
+        <button class="btn sec" id="b-ficha-copiar" type="button"></button>
+      </div>
+      <p class="ayuda">Para guardarla como PDF, tocá Imprimir y en la impresora elegí «Guardar como PDF».</p>
+    </div>
+    <div class="solo-impresion" id="ficha-impresion"></div>
+  </section>
+</main>
+<script src="comun/pirpinto.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

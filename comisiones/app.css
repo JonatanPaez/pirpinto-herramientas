@@ -1,0 +1,13 @@
+.monto input{font-size:1.6rem;font-weight:700;min-height:58px;font-variant-numeric:tabular-nums}
+.monto .con-prefijo > i{font-size:1.4rem}
+.resultados li{flex-wrap:wrap}
+.resultados .medio{flex:1 1 140px}
+.resultados .medio strong{display:block}
+.resultados .valor{text-align:right;flex:1 1 140px}
+.resultados .valor .cifra{font-size:1.5rem}
+.resultados .valor small{display:block;color:var(--suave);font-size:.84rem}
+.medio-ed{display:grid;grid-template-columns:auto minmax(0,1fr) 100px auto auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--linea)}
+.medio-ed:last-child{border-bottom:0}
+.medio-ed .iva{display:flex;align-items:center;gap:6px;font-size:.88rem;white-space:nowrap;min-height:44px;cursor:pointer}
+.medio-ed .activo{display:flex;align-items:center;min-height:44px;min-width:30px;cursor:pointer}
+@media (max-width:520px){.medio-ed{grid-template-columns:auto minmax(0,1fr) 92px auto}.medio-ed .iva{grid-column:2/4;grid-row:2;min-height:36px}.medio-ed .icono-btn{grid-column:4;grid-row:1}}

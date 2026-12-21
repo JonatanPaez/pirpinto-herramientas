@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vencimientos de pirpinto: qué se vence y cuándo</title>
+<meta name="description" content="Control de vencimientos gratis para almacenes, dietéticas, kioscos y farmacias. Mirá qué se vence esta semana y mandalo por WhatsApp. Funciona sin internet.">
+<meta name="theme-color" content="#0B1F3A">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="comun/pirpinto.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main>
+  <section id="proximos" aria-labelledby="t-prox">
+    <h2 id="t-prox" class="sr">Próximos vencimientos</h2>
+    <div id="alerta" class="alerta" role="status" hidden></div>
+    <div class="panel">
+      <div class="resumen" id="resumen"></div>
+      <label class="campo buscar">
+        <span>Buscar</span>
+        <input id="buscar" type="search" placeholder="Producto, lugar o lote" autocomplete="off">
+      </label>
+    </div>
+    <div id="grupos"></div>
+    <div class="panel">
+      <div class="panel-titulo"><h2>Compartir y respaldar</h2></div>
+      <div class="acciones">
+        <button class="btn" id="b-wa" type="button"></button>
+      </div>
+      <div class="acciones">
+        <button class="btn sec" id="b-csv" type="button"></button>
+        <button class="btn sec" id="b-imp" type="button"></button>
+      </div>
+      <p class="ayuda">El CSV se abre con Excel o Google Sheets. Para importar, el archivo tiene que tener estas columnas separadas por punto y coma: producto; vencimiento (dd/mm/aaaa); cantidad; lugar; lote.</p>
+    </div>
+  </section>
+
+  <section id="cargar" aria-labelledby="t-cargar">
+    <form class="panel" id="f-cargar" novalidate>
+      <div class="panel-titulo"><h2 id="t-cargar">Cargar un producto</h2></div>
+      <label class="campo">
+        <span>Producto</span>
+        <input id="c-producto" list="dl-productos" autocomplete="off" placeholder="Ej.: yogur bebible 1 l" enterkeyhint="next">
+      </label>
+      <div class="campo">
+        <label for="c-vence">Fecha de vencimiento</label>
+        <input id="c-vence" type="date">
+        <div class="atajos" role="group" aria-label="Atajos de fecha">
+          <button class="btn sec chico" type="button" data-meses="1">En 1 mes</button>
+          <button class="btn sec chico" type="button" data-meses="3">En 3 meses</button>
+          <button class="btn sec chico" type="button" data-meses="6">En 6 meses</button>
+        </div>
+      </div>
+      <div class="fila-2">
+        <label class="campo">
+          <span>Cantidad</span>
+          <input id="c-cantidad" inputmode="decimal" autocomplete="off" value="1">
+        </label>
+        <label class="campo">
+          <span>Lote <small>(opcional)</small></span>
+          <input id="c-lote" autocomplete="off">
+        </label>
+      </div>
+      <label class="campo">
+        <span>Lugar</span>
+        <input id="c-lugar" list="dl-lugares" autocomplete="off" placeholder="Ej.: góndola 2, depósito, heladera">
+      </label>
+      <div class="acciones">
+        <button class="btn" id="b-guardar" type="submit">Guardar y cargar otro</button>
+      </div>
+      <p class="ayuda">Después de guardar, el lugar queda puesto para que cargues el siguiente producto de la misma góndola.</p>
+    </form>
+    <div class="panel">
+      <div class="panel-titulo"><h2>Últimos que cargaste</h2></div>
+      <ul class="lista" id="ultimos"></ul>
+    </div>
+    <datalist id="dl-productos"></datalist>
+    <datalist id="dl-lugares"></datalist>
+  </section>
+
+  <section id="historial" aria-labelledby="t-hist">
+    <div class="panel">
+      <div class="panel-titulo"><h2 id="t-hist">Lo que sacaste</h2></div>
+      <div class="resumen" id="h-resumen"></div>
+      <label class="campo filtro">
+        <span>Mostrar</span>
+        <select id="h-filtro">
+          <option value="">Todos los motivos</option>
+          <option value="vendido">Vendido</option>
+          <option value="retirado">Retirado</option>
+          <option value="descartado">Descartado</option>
+          <option value="devuelto">Devuelto al proveedor</option>
+        </select>
+      </label>
+    </div>
+    <div class="panel">
+      <ul class="lista" id="h-lista"></ul>
+      <div class="acciones">
+        <button class="btn sec" id="b-hcsv" type="button"></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="ajustes" aria-labelledby="t-aj">
+    <form class="panel" id="f-ajustes" novalidate>
+      <div class="panel-titulo"><h2 id="t-aj">Ajustes</h2></div>
+      <label class="campo">
+        <span>Nombre del negocio <small>(opcional, va en el mensaje de WhatsApp)</small></span>
+        <input id="a-negocio" autocomplete="organization">
+      </label>
+      <div class="fila-2">
+        <label class="campo">
+          <span>"Esta semana" es hasta</span>
+          <div class="con-sufijo"><input id="a-semana" inputmode="numeric" autocomplete="off"><i>días</i></div>
+        </label>
+        <label class="campo">
+          <span>"Este mes" es hasta</span>
+          <div class="con-sufijo"><input id="a-mes" inputmode="numeric" autocomplete="off"><i>días</i></div>
+        </label>
+      </div>
+      <p class="ayuda">Contando desde hoy. Lo que vence más tarde aparece en "Más adelante".</p>
+    </form>
+    <div class="panel ayuda-panel">
+      <h2>Para tener en cuenta</h2>
+      <p>La app no manda notificaciones. Abrila cada mañana: arriba te avisa si hay productos vencidos o que vencen esta semana.</p>
+      <p>Tus datos quedan solo en este celular. Desde el menú podés exportar una copia para no perderlos.</p>
+    </div>
+  </section>
+</main>
+<script src="comun/pirpinto.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

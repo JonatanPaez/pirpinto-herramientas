@@ -1,0 +1,99 @@
+/* Presupuestos de pirpinto */
+
+/* Ítems del presupuesto */
+.item{border:1px solid var(--linea);border-radius:10px;padding:10px;margin:0 0 10px;background:var(--bg)}
+.item-fila{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:8px}
+.item-fila .precio{grid-column:1/-1}
+@media (min-width:460px){.item-fila{grid-template-columns:minmax(0,.8fr) minmax(0,.9fr) minmax(0,1.5fr)}.item-fila .precio{grid-column:auto}}
+.mini{display:flex;flex-direction:column;gap:3px}
+.mini > span{font-size:.8rem;font-weight:600;color:var(--suave)}
+.item-pie{display:flex;align-items:center;gap:8px;margin-top:8px}
+.item-pie select{width:auto;flex:0 1 170px}
+.item-sub{margin-left:auto;font-weight:700;text-align:right;white-space:nowrap}
+.item .al-cat{margin-top:8px}
+
+/* Buscador del catálogo dentro de Nuevo */
+.res-cat{margin:-4px 0 10px}
+.res-cat > li{padding:0;border-bottom:0}
+.res-cat .res{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:8px 10px;margin:0 0 6px;background:var(--panel);color:var(--ink);border:1.5px solid var(--linea);border-radius:10px;font:16px var(--sans);text-align:left;cursor:pointer}
+.res-cat .res:hover{border-color:var(--cel-3)}
+.res-cat .res:focus-visible{outline:3px solid var(--celeste);outline-offset:1px}
+.res-cat .res svg{width:20px;height:20px;color:var(--acento);flex:none}
+.res-cat .res .num{font-weight:700;white-space:nowrap}
+.res-cat .sin-res{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:4px 0 10px}
+.res-cat .sin-cat{margin:0 0 6px}
+
+/* Totales */
+.totales{margin-top:4px}
+.tot-fila{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--linea)}
+.tot-fila .num{white-space:nowrap}
+.tot-fila.total{border-bottom:0;padding-top:12px;font-size:1.35rem;font-weight:700}
+
+/* Catálogo */
+.cat-grupo{font-size:.95rem;color:var(--suave);margin:14px 0 2px}
+.cat-grupo:first-child{margin-top:0}
+.precio-cat{font-weight:700;white-space:nowrap}
+#lista-cat .lista > li{gap:4px}
+.vista-previa{max-height:40vh;overflow:auto;margin:0 0 4px;border:1px solid var(--linea);border-radius:10px}
+.vista-previa table{font-size:.92rem}
+.vista-previa th{position:sticky;top:0;background:var(--panel)}
+
+/* Historial */
+.hist > li{flex-wrap:wrap;align-items:flex-start}
+.hist .crece{flex:1 1 180px}
+.hist .crece strong{display:block}
+.hist-der{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.hist-der .num{font-size:1.1rem}
+.hist-acc{flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.hist-acc select{width:auto;flex:1 1 140px;min-height:44px}
+.hist-acc .btn{min-height:44px}
+.resumen .destacado strong{color:#fff}
+
+/* Mis datos */
+.logo-caja{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.logo-vista{width:120px;height:80px;border:1.5px dashed var(--linea);border-radius:10px;display:flex;align-items:center;justify-content:center;background:#fff;overflow:hidden}
+.logo-vista img{max-width:100%;max-height:100%;object-fit:contain}
+.logo-vista .ayuda{color:#3D5070;margin:0}
+.logo-caja .acciones{margin:0;flex:1 1 180px}
+
+/* ---------- Vista para imprimir o guardar como PDF (A4) ---------- */
+@media print{
+  @page{size:A4;margin:12mm 13mm 14mm}
+  html,body{background:#fff!important;color:#111!important}
+}
+.pdf{font:10pt/1.4 Inter,Arial,sans-serif;color:#111;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pdf p{margin:0}
+.pdf-cab{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;border-bottom:2.5px solid #0B1F3A;padding-bottom:10px;margin-bottom:12px}
+.pdf-prof{display:flex;gap:12px;align-items:flex-start;flex:1}
+.pdf-logo{max-width:36mm;max-height:22mm;object-fit:contain;flex:none}
+.pdf-prof h1{font-size:15pt;margin:0 0 3px;color:#0B1F3A}
+.pdf-prof p{color:#333;font-size:9pt}
+.pdf-num{text-align:right;flex:none;font-size:9pt;color:#333}
+.pdf-tit{font:700 13pt/1.1 "JetBrains Mono",ui-monospace,monospace;color:#0B1F3A;letter-spacing:.04em}
+.pdf-cod{font-weight:700;font-size:11pt;color:#0B1F3A;margin:2px 0 4px!important}
+.pdf-cli{background:#F4F8FC;border:1px solid #D3E1F0;border-radius:6px;padding:8px 10px;margin-bottom:12px}
+.pdf-et{font-size:8pt;text-transform:uppercase;letter-spacing:.06em;color:#4A5B75;font-weight:600}
+.pdf-trab{margin-top:6px!important}
+.pdf-tabla{width:100%;border-collapse:collapse;font-size:9.5pt;margin-bottom:8px}
+.pdf-tabla th,.pdf-tabla td{padding:5px 6px;border-bottom:1px solid #D3E1F0;color:#111;vertical-align:top;text-align:left}
+.pdf-tabla thead th{background:#0B1F3A;color:#fff;font-weight:600;font-size:8.5pt}
+.pdf-tabla .d{text-align:right;white-space:nowrap}
+.pdf-tabla tr{break-inside:avoid}
+.pdf-grupo th{background:#EAF2FA;color:#0B1F3A;font-weight:700;font-size:9pt}
+.pdf-totales{margin:0 0 14px auto;width:62%;min-width:220px;font-size:10pt;break-inside:avoid}
+.pdf-totales > div{display:flex;justify-content:space-between;gap:12px;padding:3px 6px}
+.pdf-totales > div span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.pdf-total{border-top:2px solid #0B1F3A;margin-top:3px;padding-top:6px!important;font-size:13pt;font-weight:700;color:#0B1F3A}
+.pdf-cond{break-inside:avoid;margin-bottom:22px}
+.pdf-cond h2{font-size:10.5pt;color:#0B1F3A;margin:0 0 4px}
+.pdf-cond p{margin:0 0 3px;font-size:9.5pt}
+.pdf-firmas{display:flex;gap:28px;margin-top:30px;break-inside:avoid}
+.pdf-firmas > div{flex:1;font-size:9pt;color:#333}
+.pdf-linea{display:block;border-top:1px solid #333;margin-bottom:4px}
+.pdf-pie{display:flex;align-items:center;gap:5px;justify-content:center;margin-top:22px;font-size:7.5pt;color:#6B7A90}
+.pdf-pie img{width:12px;height:12px}
+
+/* Ajustes de la app sobre lo común */
+.pestanas button{padding:12px 10px}
+.btn.chico{min-height:44px}
+.con-sufijo.dias > input{padding-right:52px}

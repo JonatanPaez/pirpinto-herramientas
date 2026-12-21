@@ -1,0 +1,46 @@
+/* Caja: estilos propios */
+input.monto{font-variant-numeric:tabular-nums}
+input.grande{font-size:1.5rem;font-weight:700;min-height:56px}
+.con-prefijo:has(input.grande) > i{font-size:1.3rem}
+.venta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:4px 12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--linea)}
+.venta:last-child{border-bottom:0}
+.venta label strong{display:block;overflow-wrap:anywhere}
+.venta label small{display:block;color:var(--suave);font-size:.82rem}
+.venta .v-com{grid-column:1/-1;color:var(--suave);font-size:.82rem;text-align:right}
+.venta .v-com:empty{display:none}
+.total-linea{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:10px 0 0;padding-top:10px;border-top:2px solid var(--linea);font-weight:600}
+.total-linea strong{font-size:1.25rem}
+.gasto{display:grid!important;grid-template-columns:112px minmax(0,1fr);grid-template-areas:"tipo concepto" "monto monto" "caja borrar";gap:8px;align-items:center}
+.g-tipo{grid-area:tipo}.g-concepto{grid-area:concepto}.g-monto{grid-area:monto}.g-caja{grid-area:caja;font-size:.92rem}.g-borrar{grid-area:borrar;justify-self:end}
+@media (min-width:560px){.gasto{grid-template-columns:112px minmax(0,1fr) 140px;grid-template-areas:"tipo concepto monto" "caja caja borrar"}}
+.arqueo table{margin-top:4px}
+.arqueo td{padding:6px 2px}
+.arqueo tr.tot td,.detalle tr.tot td{font-weight:700;border-top:2px solid var(--linea)}
+.arqueo .dif{margin:10px 0 0}
+.arqueo .dif .etiqueta{font-size:.95rem;padding:4px 12px}
+#resumen,#h-totales{margin-bottom:4px}
+.resumen .principal{grid-column:1/-1}
+.resumen .principal .cifra{display:block;margin:4px 0;font-size:2.2rem}
+.resumen .principal span:last-child{font-size:.82rem}
+#h-lista > li{flex-wrap:wrap;align-items:flex-start}
+#h-lista .crece{flex:1 1 55%}
+#h-lista strong{display:block}
+.h-res{text-align:right}
+.h-res strong{font-size:1.15rem}
+.acc-item{display:flex;width:100%;justify-content:flex-end;align-items:center;gap:4px}
+.acc-item .btn.chico{min-height:44px;margin-right:auto}
+.detalle th{padding-top:14px;color:var(--ink);font-size:.95rem}
+.detalle td small{color:var(--suave)}
+.queda{margin:0 0 4px}
+.campo span small{font-weight:400;color:var(--suave)}
+.medio-ed{display:grid;grid-template-columns:auto minmax(0,1fr) 92px;grid-template-areas:"act nom tasa" ". extra extra";gap:4px 8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--linea)}
+.medio-ed:last-child{border-bottom:0}
+.m-activo{grid-area:act;display:flex;align-items:center;min-height:44px;min-width:30px;cursor:pointer}
+.m-nombre{grid-area:nom}.m-tasa{grid-area:tasa}
+.m-extra{grid-area:extra;display:flex;justify-content:flex-end;align-items:center;gap:2px}
+.m-iva{display:flex;align-items:center;gap:6px;font-size:.88rem;white-space:nowrap;min-height:44px;cursor:pointer;margin-right:auto}
+.m-extra .icono-btn:disabled{opacity:.35;cursor:default}
+.m-caja{font-size:.82rem;color:var(--suave);padding:0 6px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+@media (min-width:640px){.medio-ed{grid-template-columns:auto minmax(0,1fr) 96px auto;grid-template-areas:"act nom tasa extra"}.m-iva{margin:0 8px}}
+.btn{white-space:normal;text-align:center;line-height:1.2;padding-top:6px;padding-bottom:6px}
+input[type=date]{appearance:none;-webkit-appearance:none;text-align:left}

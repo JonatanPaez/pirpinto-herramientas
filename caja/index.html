@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Caja de pirpinto: cuánto te quedó hoy de verdad</title>
+<meta name="description" content="Cierre de caja gratis para kioscos, almacenes, ferias y locales chicos. Ventas por medio de cobro, comisiones, gastos, arqueo y resultado del día. Funciona sin internet.">
+<meta name="theme-color" content="#0B1F3A">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="comun/pirpinto.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main>
+  <section id="hoy" aria-labelledby="t-dia">
+    <form id="f-hoy" novalidate>
+      <div class="panel">
+        <div class="panel-titulo"><h2 id="t-dia">El día</h2><span class="ayuda" id="dia-nombre"></span></div>
+        <div class="fila-2">
+          <label class="campo">
+            <span>Fecha</span>
+            <input id="h-fecha" type="date">
+          </label>
+          <label class="campo">
+            <span>Fondo de caja inicial</span>
+            <div class="con-prefijo"><i>$</i><input id="h-fondo" class="monto" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+          </label>
+        </div>
+        <p class="ayuda">El fondo es el efectivo con el que abriste la caja.</p>
+      </div>
+
+      <div class="panel">
+        <div class="panel-titulo"><h2>Ventas por medio de cobro</h2></div>
+        <div id="ventas"></div>
+        <p class="total-linea">Total vendido <strong id="t-vendido" class="num">$ 0</strong></p>
+      </div>
+
+      <div class="panel">
+        <div class="panel-titulo"><h2>Gastos y retiros</h2></div>
+        <ul class="lista" id="gastos"></ul>
+        <div class="acciones">
+          <button class="btn sec" id="b-gasto" type="button"></button>
+          <button class="btn sec" id="b-retiro" type="button"></button>
+        </div>
+        <p class="ayuda">Un <strong>gasto</strong> es algo que pagó el negocio (mercadería, flete, luz). Un <strong>retiro</strong> es plata que te llevás vos: no es un gasto del negocio, pero si sale de la caja cuenta para el arqueo.</p>
+      </div>
+
+      <div class="panel">
+        <div class="panel-titulo"><h2>Arqueo</h2></div>
+        <label class="campo">
+          <span>¿Cuánto efectivo contaste en la caja?</span>
+          <div class="con-prefijo"><i>$</i><input id="h-contado" class="monto grande" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+        </label>
+        <div class="arqueo" id="arqueo" aria-live="polite"></div>
+      </div>
+
+      <div class="panel" aria-labelledby="t-res">
+        <div class="panel-titulo"><h2 id="t-res">Cómo te fue</h2></div>
+        <div class="resumen" id="resumen"></div>
+        <div class="acciones">
+          <button class="btn" id="b-cerrar" type="submit">Cerrar el día</button>
+        </div>
+        <div class="acciones">
+          <button class="btn sec" id="b-wa-hoy" type="button"></button>
+          <button class="btn sec" id="b-limpiar" type="button">Empezar de cero</button>
+        </div>
+      </div>
+    </form>
+  </section>
+
+  <section id="historial" aria-labelledby="t-hist">
+    <div class="panel">
+      <div class="panel-titulo"><h2 id="t-hist">Cierres guardados</h2></div>
+      <label class="campo">
+        <span>Mes</span>
+        <select id="h-mes"></select>
+      </label>
+      <div class="resumen" id="h-totales"></div>
+    </div>
+    <div class="panel">
+      <ul class="lista" id="h-lista"></ul>
+      <div class="acciones">
+        <button class="btn sec" id="b-csv" type="button"></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="ajustes" aria-labelledby="t-aj">
+    <div class="panel">
+      <div class="panel-titulo"><h2 id="t-aj">Tu negocio</h2></div>
+      <label class="campo">
+        <span>Nombre del negocio <small>(va en el mensaje de WhatsApp)</small></span>
+        <input id="a-negocio" autocomplete="organization" placeholder="Ej.: Kiosco La Esquina">
+      </label>
+    </div>
+    <div class="panel">
+      <div class="panel-titulo"><h2>Medios de cobro</h2></div>
+      <p class="nota">Comisiones de ejemplo según iProUP (enero 2026), sin aclarar si incluyen IVA. Revisá las de tu cuenta.</p>
+      <div id="medios"></div>
+      <div class="acciones">
+        <button class="btn sec" id="b-medio" type="button"></button>
+        <button class="btn sec" id="b-ejemplo" type="button">Volver a los valores de ejemplo</button>
+      </div>
+      <p class="ayuda">Tildá <strong>+ IVA</strong> si tu proveedor te cobra la comisión más IVA: la cuenta usa la comisión por 1,21. Destildá un medio para que no aparezca en la pantalla de Hoy.</p>
+    </div>
+  </section>
+</main>
+<script src="comun/pirpinto.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

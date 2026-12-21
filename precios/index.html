@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Precios de pirpinto: tu lista de precios lista para mandar</title>
+<meta name="description" content="Armá gratis tu lista de precios, subilos con un porcentaje y mandala por WhatsApp como imagen o como texto. Sin registro y sin internet.">
+<meta name="theme-color" content="#0B1F3A">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="comun/pirpinto.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main>
+  <!-- Productos -->
+  <section id="productos" aria-label="Productos" hidden>
+    <div class="panel">
+      <div class="panel-titulo"><h2>Tus productos</h2><span class="etiqueta" id="cuenta"></span></div>
+      <label class="campo" id="campo-buscar" hidden>
+        <span>Buscar</span>
+        <input id="buscar" type="search" placeholder="Nombre del producto" autocomplete="off">
+      </label>
+      <div id="lista"></div>
+      <div class="acciones">
+        <button class="btn" id="b-agregar" type="button"></button>
+      </div>
+    </div>
+
+    <details class="panel ajuste" id="panel-ajuste">
+      <summary><h2>Subir o bajar precios</h2></summary>
+      <p class="ayuda">Aplicá un porcentaje a todos tus productos o a una categoría. Para bajar, poné el número con un menos adelante (por ejemplo, -10).</p>
+      <div class="fila">
+        <label class="campo">
+          <span>Porcentaje</span>
+          <div class="con-sufijo"><input id="aj-pct" inputmode="decimal" placeholder="10" autocomplete="off"><i>%</i></div>
+        </label>
+        <label class="campo">
+          <span>A qué productos</span>
+          <select id="aj-cat"></select>
+        </label>
+        <label class="campo">
+          <span>Redondear para arriba</span>
+          <select id="aj-paso">
+            <option value="0">Sin redondear</option>
+            <option value="1">A $1</option>
+            <option value="10" selected>A $10</option>
+            <option value="50">A $50</option>
+            <option value="100">A $100</option>
+            <option value="500">A $500</option>
+          </select>
+        </label>
+      </div>
+      <div id="aj-vista" aria-live="polite"></div>
+      <div class="acciones">
+        <button class="btn" id="b-aplicar" type="button" disabled>Aplicar</button>
+      </div>
+      <div id="aj-ultimo"></div>
+    </details>
+  </section>
+
+  <!-- Mi negocio -->
+  <section id="negocio" aria-label="Mi negocio" hidden>
+    <div class="panel">
+      <div class="panel-titulo"><h2>Tu negocio</h2></div>
+      <p class="ayuda">Estos datos van en el encabezado y al pie de tu lista.</p>
+      <label class="campo"><span>Nombre del negocio</span><input id="n-nombre" data-n="nombre" maxlength="60" placeholder="Ej.: Almacén Don Pepe" autocomplete="off"></label>
+      <label class="campo"><span>WhatsApp</span><input id="n-wa" data-n="wa" type="tel" inputmode="tel" maxlength="20" placeholder="5491123456789" autocomplete="off" aria-describedby="a-wa"><small id="a-wa">Solo números: 54, después 9, el código de área sin el 0 y el número sin el 15. Ej.: 5491123456789</small></label>
+      <label class="campo"><span>Instagram</span><div class="con-prefijo"><i>@</i><input id="n-ig" data-n="ig" maxlength="40" placeholder="tunegocio" autocomplete="off"></div></label>
+      <div class="campo">
+        <span id="l-logo">Logo</span>
+        <div class="logo-ed">
+          <div class="logo-vista" id="logo-vista" aria-hidden="true"></div>
+          <div class="acciones">
+            <button class="btn sec chico" id="b-logo" type="button" aria-describedby="l-logo">Subir logo</button>
+            <button class="btn peligro chico" id="b-sin-logo" type="button" hidden>Quitar logo</button>
+          </div>
+        </div>
+      </div>
+      <label class="campo"><span>Texto al pie</span><textarea id="n-pie" data-n="pie" maxlength="160" rows="2" placeholder="Ej.: Precios en efectivo. Envíos a todo el barrio."></textarea><small>Formas de pago, envíos, horarios. Hasta 160 letras.</small></label>
+      <fieldset class="campo colores">
+        <legend>Color de tu lista</legend>
+        <div class="colores-in" id="colores"></div>
+      </fieldset>
+      <p class="ayuda">Todo se guarda solo en este celular mientras escribís.</p>
+    </div>
+  </section>
+
+  <!-- Compartir -->
+  <section id="compartir" aria-label="Compartir" hidden>
+    <div class="panel">
+      <div class="panel-titulo"><h2>Imágenes para WhatsApp</h2></div>
+      <p class="ayuda" id="img-ayuda">Solo van los productos disponibles. Si son muchos, la lista se parte en varias imágenes.</p>
+      <div id="imagenes"><p class="vacio">Preparando las imágenes…</p></div>
+      <div class="acciones" id="acc-imgs" hidden>
+        <button class="btn" id="b-todas" type="button"></button>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-titulo"><h2>Lista en texto</h2></div>
+      <pre class="texto-wa" id="texto-wa"></pre>
+      <div class="acciones">
+        <button class="btn" id="b-wa" type="button"></button>
+        <button class="btn sec" id="b-copiar" type="button"></button>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-titulo"><h2>Planilla</h2></div>
+      <p class="ayuda">Pasá tu lista a Excel o cargá muchos productos de una vez. Columnas: categoría; producto; precio; descripción; disponible.</p>
+      <div class="acciones">
+        <button class="btn sec" id="b-csv-exp" type="button"></button>
+        <button class="btn sec" id="b-csv-imp" type="button"></button>
+      </div>
+    </div>
+  </section>
+  <datalist id="dl-cats"></datalist>
+</main>
+<script src="comun/pirpinto.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

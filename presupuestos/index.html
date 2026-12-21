@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Presupuestos de pirpinto: presupuestos prolijos en un minuto</title>
+<meta name="description" content="Presupuestos en PDF gratis para electricistas, plomeros, gasistas, pintores y cualquier oficio. Tu lista de materiales, tus clientes y tus datos quedan guardados. Funciona sin internet.">
+<meta name="theme-color" content="#0B1F3A">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="comun/pirpinto.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main>
+  <!-- ============ NUEVO ============ -->
+  <section id="nuevo" class="no-imprimir" aria-labelledby="t-nuevo">
+    <div class="panel">
+      <div class="panel-titulo">
+        <h2 id="t-nuevo">Presupuesto <span id="num-actual" class="num"></span></h2>
+        <button class="btn sec chico" id="b-nuevo" type="button">Empezar otro</button>
+      </div>
+      <p class="ayuda" id="estado-borrador"></p>
+      <p class="nota" id="nota-datos" hidden>Completá <a href="#datos">tus datos</a> para que tu nombre y tu teléfono salgan en el PDF.</p>
+      <label class="campo">
+        <span>Trabajo u obra</span>
+        <input id="trabajo" data-b="trabajo" placeholder="Ej.: Instalación eléctrica cocina" autocomplete="off" maxlength="120">
+      </label>
+    </div>
+
+    <div class="panel" aria-labelledby="t-cliente">
+      <h2 id="t-cliente">Cliente</h2>
+      <label class="campo" id="campo-cli-sel">
+        <span>Clientes guardados</span>
+        <select id="cli-sel"></select>
+      </label>
+      <label class="campo">
+        <span>Nombre</span>
+        <input id="cli-nombre" data-cli="nombre" autocomplete="off" maxlength="100" placeholder="Ej.: Marta Gómez">
+      </label>
+      <div class="fila">
+        <label class="campo">
+          <span>Teléfono</span>
+          <input id="cli-tel" data-cli="tel" type="tel" inputmode="tel" autocomplete="off" maxlength="30" placeholder="11 2345 6789">
+          <small>Con código de área, para mandarle el WhatsApp.</small>
+        </label>
+        <label class="campo">
+          <span>Dirección</span>
+          <input id="cli-dir" data-cli="dir" autocomplete="off" maxlength="120" placeholder="Calle, número, localidad">
+        </label>
+      </div>
+      <p class="ayuda">El cliente se guarda solo cuando guardás o mandás el presupuesto.</p>
+    </div>
+
+    <div class="panel" aria-labelledby="t-items">
+      <h2 id="t-items">Materiales y mano de obra</h2>
+      <label class="campo">
+        <span>Agregar desde tu catálogo</span>
+        <input id="buscar-cat" type="search" autocomplete="off" placeholder="Buscá, ej.: cable">
+      </label>
+      <ul class="lista res-cat" id="res-cat" aria-live="polite"></ul>
+      <div id="items"></div>
+      <div class="acciones">
+        <button class="btn sec" id="b-item-libre" type="button"></button>
+      </div>
+    </div>
+
+    <div class="panel" aria-labelledby="t-totales">
+      <h2 id="t-totales">Totales</h2>
+      <div class="fila-2">
+        <label class="campo">
+          <span>Descuento</span>
+          <select id="desc-tipo" data-b="descTipo">
+            <option value="%">En porcentaje</option>
+            <option value="$">En pesos</option>
+          </select>
+        </label>
+        <label class="campo">
+          <span id="l-desc">Cuánto</span>
+          <div class="con-sufijo" id="desc-envoltura"><input id="desc-valor" data-b="descValor" data-num inputmode="decimal" autocomplete="off" placeholder="0" aria-labelledby="l-desc"><i id="desc-unidad">%</i></div>
+        </label>
+      </div>
+      <div class="fila-2">
+        <label class="campo">
+          <span>Nombre del recargo</span>
+          <input id="recargo-etiqueta" data-b="recargoEtiqueta" autocomplete="off" maxlength="40" placeholder="Recargo">
+        </label>
+        <label class="campo">
+          <span>Recargo</span>
+          <div class="con-sufijo"><input id="recargo" data-b="recargo" data-num inputmode="decimal" autocomplete="off" placeholder="0"><i>%</i></div>
+        </label>
+      </div>
+      <p class="ayuda">El recargo es opcional. Sirve, por ejemplo, para sumar el IVA si facturás con IVA o un recargo por pago con tarjeta.</p>
+      <div class="totales" id="totales" aria-live="polite"></div>
+    </div>
+
+    <div class="panel" aria-labelledby="t-cond">
+      <h2 id="t-cond">Condiciones</h2>
+      <div class="fila">
+        <label class="campo">
+          <span>Validez</span>
+          <div class="con-sufijo dias"><input id="validez" data-b="validez" data-entero inputmode="numeric" autocomplete="off" placeholder="7"><i>días</i></div>
+          <small id="validez-hasta"></small>
+        </label>
+        <label class="campo">
+          <span>Plazo estimado</span>
+          <input id="plazo" data-b="plazo" autocomplete="off" maxlength="80" placeholder="Ej.: 3 días hábiles">
+        </label>
+      </div>
+      <p class="nota">Con precios que cambian seguido, conviene una validez corta.</p>
+      <label class="campo">
+        <span>Forma de pago</span>
+        <input id="pago" data-b="pago" list="pagos" autocomplete="off" maxlength="120" placeholder="Ej.: 50% de anticipo y 50% al terminar">
+      </label>
+      <label class="campo">
+        <span>Notas y condiciones</span>
+        <textarea id="notas" data-b="notas" rows="4" maxlength="1500"></textarea>
+        <small>El texto que aparece al empezar lo cambiás en Mis datos.</small>
+      </label>
+    </div>
+
+    <div class="panel" aria-labelledby="t-listo">
+      <h2 id="t-listo">Listo para mandar</h2>
+      <div class="acciones">
+        <button class="btn" id="b-pdf" type="button"></button>
+        <button class="btn sec" id="b-wa" type="button"></button>
+      </div>
+      <div class="acciones">
+        <button class="btn sec chico" id="b-copiar" type="button"></button>
+        <button class="btn sec chico" id="b-guardar" type="button">Guardar en el historial</button>
+      </div>
+      <p class="ayuda">"Ver PDF" abre la ventana de imprimir: ahí elegí "Guardar como PDF". Después mandá el mensaje por WhatsApp y adjuntá el PDF.</p>
+    </div>
+  </section>
+
+  <!-- ============ CATÁLOGO ============ -->
+  <section id="catalogo" class="no-imprimir" aria-labelledby="t-cat">
+    <div class="panel">
+      <div class="panel-titulo"><h2 id="t-cat">Tu catálogo</h2></div>
+      <p class="ayuda">Cargá una vez tus materiales y tu mano de obra con su precio. Después los agregás al presupuesto con un toque.</p>
+      <p class="etiqueta" id="cat-fecha"></p>
+      <div class="acciones">
+        <button class="btn" id="b-cat-agregar" type="button"></button>
+        <button class="btn sec" id="b-cat-aumento" type="button">Actualizar precios</button>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="fila-2">
+        <label class="campo"><span>Buscar</span><input id="buscar-catalogo" type="search" autocomplete="off" placeholder="Ej.: caño"></label>
+        <label class="campo"><span>Categoría</span><select id="filtro-cat"></select></label>
+      </div>
+      <div id="lista-cat"></div>
+    </div>
+    <div class="panel">
+      <h2>Planilla</h2>
+      <p class="ayuda">Podés pasar tu lista desde o hacia una planilla (Excel, Google Sheets) en formato CSV con las columnas: descripción; tipo; unidad; precio; categoría. Si importás un ítem que ya existe con la misma descripción, se actualiza.</p>
+      <div class="acciones">
+        <button class="btn sec" id="b-cat-importar" type="button"></button>
+        <button class="btn sec" id="b-cat-exportar" type="button"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HISTORIAL ============ -->
+  <section id="historial" class="no-imprimir" aria-labelledby="t-hist">
+    <div class="panel">
+      <div class="panel-titulo"><h2 id="t-hist">Historial</h2></div>
+      <div class="resumen" id="hist-resumen"></div>
+    </div>
+    <div class="panel">
+      <label class="campo"><span>Buscar</span><input id="buscar-hist" type="search" autocomplete="off" placeholder="Cliente, trabajo o número"></label>
+      <ul class="lista hist" id="lista-hist"></ul>
+    </div>
+  </section>
+
+  <!-- ============ MIS DATOS ============ -->
+  <section id="datos" class="no-imprimir" aria-labelledby="t-datos">
+    <div class="panel">
+      <h2 id="t-datos">Mis datos</h2>
+      <p class="ayuda">Salen en el encabezado de cada presupuesto. Se guardan solo en este celular.</p>
+      <label class="campo"><span>Nombre o razón social</span><input data-d="nombre" autocomplete="name" maxlength="100" placeholder="Ej.: Juan Pérez"></label>
+      <label class="campo"><span>Oficio</span><input data-d="oficio" list="oficios" autocomplete="off" maxlength="80" placeholder="Ej.: Electricista matriculado"></label>
+      <div class="fila">
+        <label class="campo"><span>Matrícula (opcional)</span><input data-d="matricula" autocomplete="off" maxlength="40"></label>
+        <label class="campo"><span>CUIT (opcional)</span><input data-d="cuit" inputmode="numeric" autocomplete="off" maxlength="20" placeholder="20-12345678-9"></label>
+      </div>
+      <div class="fila">
+        <label class="campo"><span>Teléfono</span><input data-d="telefono" type="tel" inputmode="tel" autocomplete="tel" maxlength="30"></label>
+        <label class="campo"><span>Email</span><input data-d="email" type="email" inputmode="email" autocomplete="email" maxlength="80"></label>
+      </div>
+      <label class="campo"><span>Dirección o zona de trabajo</span><input data-d="direccion" autocomplete="off" maxlength="120" placeholder="Ej.: Zona norte del GBA"></label>
+    </div>
+
+    <div class="panel" aria-labelledby="t-logo">
+      <h2 id="t-logo">Logo</h2>
+      <div class="logo-caja">
+        <div class="logo-vista" id="logo-vista"></div>
+        <div class="acciones">
+          <button class="btn sec" id="b-logo" type="button"></button>
+          <button class="btn peligro chico" id="b-logo-quitar" type="button">Quitar logo</button>
+        </div>
+      </div>
+      <p class="ayuda">Opcional. Se achica solo para que no ocupe lugar.</p>
+    </div>
+
+    <div class="panel" aria-labelledby="t-def">
+      <h2 id="t-def">Para cada presupuesto nuevo</h2>
+      <label class="campo"><span>Notas y condiciones por defecto</span><textarea data-d="condiciones" rows="5" maxlength="1500"></textarea></label>
+      <div class="fila">
+        <label class="campo"><span>Prefijo del número</span><input data-d="prefijo" autocomplete="off" maxlength="12" placeholder="P-"></label>
+        <label class="campo"><span>Próximo número</span><input data-d="proximo" data-entero inputmode="numeric" autocomplete="off"></label>
+        <label class="campo"><span>Validez por defecto</span><div class="con-sufijo dias"><input data-d="validez" data-entero inputmode="numeric" autocomplete="off"><i>días</i></div></label>
+      </div>
+      <p class="ayuda" id="ej-numero"></p>
+    </div>
+
+    <div class="panel" aria-labelledby="t-clientes">
+      <h2 id="t-clientes">Clientes guardados</h2>
+      <ul class="lista" id="lista-clientes"></ul>
+    </div>
+  </section>
+
+  <div id="impresion" class="solo-impresion"></div>
+</main>
+
+<datalist id="unidades">
+  <option value="u"><option value="m"><option value="m²"><option value="m³"><option value="kg"><option value="litro"><option value="bolsa"><option value="hora"><option value="día"><option value="boca"><option value="punto"><option value="global">
+</datalist>
+<datalist id="pagos">
+  <option value="50% de anticipo y 50% al terminar">
+  <option value="Materiales por adelantado y mano de obra al terminar">
+  <option value="Contado al terminar el trabajo">
+  <option value="Efectivo o transferencia">
+</datalist>
+<datalist id="oficios">
+  <option value="Electricista"><option value="Plomero"><option value="Gasista matriculado"><option value="Pintor"><option value="Albañil"><option value="Decoración de interiores"><option value="Carpintero"><option value="Herrero"><option value="Técnico en refrigeración">
+</datalist>
+<datalist id="categorias"></datalist>
+
+<script src="comun/pirpinto.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
