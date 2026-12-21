@@ -88,8 +88,8 @@ INDICE = """<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Herramientas gratis de pirpinto</title>
-<meta name="description" content="Herramientas gratis para emprendedores y comercios: funcionan en el celular, sin registro y sin internet.">
+<title>pirpinto: apps simples para tu negocio</title>
+<meta name="description" content="La Libreta para ordenar tu emprendimiento y siete herramientas gratis para emprendedores y comercios: funcionan en el celular, sin registro.">
 <meta name="theme-color" content="#0B1F3A">
 <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -109,15 +109,29 @@ INDICE = """<!DOCTYPE html>
 .app strong b{{color:var(--sol)}}
 .app span{{display:block;color:var(--suave);font-size:.92rem;margin-top:4px}}
 .app em{{display:block;font-style:normal;font-size:.82rem;color:var(--acento);font-weight:600;margin-top:8px}}
+.seccion{{margin:6px 0 14px}}
+.seccion h2{{font-size:1.3rem;margin:0 0 4px}}
+.seccion p{{color:var(--suave);margin:0}}
+.libreta{{margin-bottom:30px}}
+.libreta .app{{border-color:var(--celeste);padding:20px}}
+.libreta .app img{{width:72px;height:72px;border-radius:16px}}
+.libreta .app strong{{font-size:1.35rem}}
+.libreta .app em{{font-size:.95rem}}
 </style>
 </head>
 <body>
 <header class="portada"><div class="portada-in">
 <img src="comun/pirpinto-logo-blanco.svg" alt="pirpinto" width="200" height="40">
-<h1>Herramientas gratis para tu negocio</h1>
-<p>Funcionan en el celular, sin registro y sin internet. Tus datos quedan en tu teléfono.</p>
+<h1>Apps simples para tu negocio</h1>
+<p>Hechas en Argentina para emprendedores y comercios. Simple de usar. Tu negocio, ordenado.</p>
 </div></header>
 <main>
+<section class="libreta" aria-labelledby="t-libreta">
+<div class="seccion"><h2 id="t-libreta">Para ordenar tu emprendimiento</h2></div>
+<a class="app" href="https://libreta.pirpinto.com/presentacion"><img src="icons/libreta.svg" alt="" width="72" height="72">
+<div><strong>libreta<b>_</b></strong><span>Anotá ventas, cobros y pedidos desde el celular, con tu catálogo online y avisos de cada pedido.</span><em>Probala 30 días gratis</em></div></a>
+</section>
+<div class="seccion"><h2>Herramientas gratis</h2><p>Gratis para ayudar a los que empiezan y necesitan un empujón. Funcionan sin registro y tus datos quedan en tu teléfono.</p></div>
 <div class="grilla">
 {tarjetas}
 </div>
