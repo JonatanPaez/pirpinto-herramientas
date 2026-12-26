@@ -44,3 +44,14 @@ input.grande{font-size:1.5rem;font-weight:700;min-height:56px}
 @media (min-width:640px){.medio-ed{grid-template-columns:auto minmax(0,1fr) 96px auto;grid-template-areas:"act nom tasa extra"}.m-iva{margin:0 8px}}
 .btn{white-space:normal;text-align:center;line-height:1.2;padding-top:6px;padding-bottom:6px}
 input[type=date]{appearance:none;-webkit-appearance:none;text-align:left}
+
+/* Contalo en una frase */
+.frase-fila{display:flex;gap:8px;align-items:stretch}
+.frase-fila .campo{flex:1;min-width:0;margin:0}
+.frase-fila textarea{width:100%;resize:vertical}
+.frase-fila #fr-mic{flex:none;width:56px;padding:0;display:flex;align-items:center;justify-content:center}
+.frase-fila #fr-mic[hidden]{display:none}
+.frase-fila #fr-mic svg{width:24px;height:24px}
+.frase-fila #fr-mic[aria-pressed=true]{background:#B4472E;border-color:#B4472E;color:#fff}
+#fr-opciones[hidden]{display:none}
+#fr-opciones{flex-wrap:wrap}

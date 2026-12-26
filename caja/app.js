@@ -368,6 +368,75 @@
     guardarTodo(); pintarGastos(); actualizar();
     const ult = document.querySelector('#gastos li:last-child input[data-c=concepto]'); if (ult) ult.focus();
   }
+
+  // ---------- Contalo en una frase ----------
+  const MIC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+  const PARAR = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>';
+  let antesDeFrase = null;
+  function estadoFrase(texto, botones) {
+    $('#fr-estado').textContent = texto;
+    const o = $('#fr-opciones'); o.innerHTML = ''; o.hidden = !(botones && botones.length);
+    (botones || []).forEach(([nombre, accion]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'btn sec chico'; b.textContent = nombre;
+      b.addEventListener('click', accion); o.appendChild(b);
+    });
+  }
+  function sumarVenta(medioId, monto) { borrador.ventas[medioId] = fmtMonto(n0(borrador.ventas[medioId]) + monto); }
+  const nombreMedio = id => (ajustes.medios.find(m => m.id === id) || {}).nombre || '';
+  /** Aplica los movimientos; a las ventas sin medio les pregunta cómo se cobraron. */
+  function aplicarFrase(movimientos, avisos) {
+    antesDeFrase = JSON.stringify(borrador);
+    const hechos = [], sinMedio = [];
+    movimientos.forEach(m => {
+      if (m.tipo === 'venta' && !m.medioId) { sinMedio.push(m); return; }
+      if (m.tipo === 'venta') { sumarVenta(m.medioId, m.monto); hechos.push(`${plata(m.monto)} a ${nombreMedio(m.medioId)}`); return; }
+      borrador.gastos.push({ id: uid(), tipo: m.tipo, concepto: m.concepto, monto: fmtMonto(m.monto), efectivo: m.efectivo });
+      hechos.push(`${m.tipo} de ${plata(m.monto)}${m.concepto ? ' (' + m.concepto + ')' : ''}`);
+    });
+    const terminar = () => {
+      guardarTodo(); pintarVentas(); pintarGastos(); actualizar();
+      if (sinMedio.length) {
+        const v = sinMedio[0];
+        estadoFrase(`¿Cómo te pagaron los ${plata(v.monto)}?`, ajustes.medios.filter(m => m.activo).map(m => [m.nombre, () => {
+          sinMedio.shift(); sumarVenta(m.id, v.monto); hechos.push(`${plata(v.monto)} a ${m.nombre}`); terminar();
+        }]));
+        return;
+      }
+      const texto = (hechos.length ? 'Sumé ' + hechos.join(', ') + '.' : '') + (avisos.length ? ' ' + avisos.join(' ') : '');
+      estadoFrase(texto.trim(), hechos.length ? [['Deshacer', () => {
+        borrador = JSON.parse(antesDeFrase); guardarTodo(); pintarFormulario(); estadoFrase('Listo, quedó como antes.');
+      }]] : []);
+      if (hechos.length) $('#fr-texto').value = '';
+    };
+    terminar();
+  }
+  function sumarFrase() {
+    const r = FraseCaja.interpretar($('#fr-texto').value, ajustes.medios);
+    aplicarFrase(r.movimientos, r.avisos);
+  }
+  $('#fr-sumar').addEventListener('click', sumarFrase);
+  $('#fr-texto').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); sumarFrase(); } });
+  const Voz = FraseCaja.vozDisponible(window);
+  if (Voz) {
+    const mic = $('#fr-mic'); let voz = null;
+    const pintarMic = () => { mic.innerHTML = voz ? PARAR : MIC; mic.setAttribute('aria-pressed', String(!!voz)); mic.setAttribute('aria-label', voz ? 'Terminar de dictar' : 'Dictar la frase'); };
+    mic.hidden = false; $('#fr-audio').hidden = false; pintarMic();
+    mic.addEventListener('click', () => {
+      if (voz) { voz.stop(); return; }
+      const v = new Voz(); let dicho = '', error = '';
+      v.lang = 'es-AR'; v.interimResults = true; v.continuous = false;
+      v.onresult = e => { dicho = e.results[e.results.length - 1][0].transcript.trim(); $('#fr-texto').value = dicho; };
+      v.onerror = e => { error = e.error; };
+      v.onend = () => {
+        voz = null; pintarMic();
+        if (dicho) sumarFrase();
+        else if (error !== 'aborted') estadoFrase(error === 'not-allowed' ? 'El micrófono está bloqueado para esta página. Habilitalo o usá el del teclado.' : error === 'network' ? 'El dictado necesita internet. Escribí la frase.' : 'No escuché nada. Probá de nuevo o escribí la frase.');
+      };
+      try { v.start(); voz = v; estadoFrase('Te escucho. Cuando termines, esperá un segundo.'); } catch (err) { estadoFrase('No pude abrir el micrófono. Escribí la frase.'); }
+      pintarMic();
+    });
+  }
+
   $('#b-gasto').innerHTML = ICONOS.mas + 'Agregar gasto';
   $('#b-gasto').addEventListener('click', () => agregarGasto('gasto'));
   $('#b-retiro').innerHTML = ICONOS.mas + 'Agregar retiro';

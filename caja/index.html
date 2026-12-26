@@ -17,6 +17,19 @@
   <section id="hoy" aria-labelledby="t-dia">
     <form id="f-hoy" novalidate>
       <div class="panel">
+        <div class="panel-titulo"><h2>Contalo en una frase</h2></div>
+        <div class="frase-fila">
+          <label class="campo"><span class="sr">Frase para sumar ventas, gastos o retiros</span>
+            <textarea id="fr-texto" rows="2" maxlength="300" autocomplete="off" enterkeyhint="done" placeholder="Ej.: vendí 5000 en efectivo y 3000 con QR"></textarea></label>
+          <button class="btn sec" id="fr-mic" type="button" aria-label="Dictar la frase" aria-pressed="false" hidden></button>
+        </div>
+        <div class="acciones"><button class="btn sec" id="fr-sumar" type="button">Sumar a la caja</button></div>
+        <p class="ayuda" id="fr-estado" aria-live="polite">Suma ventas, gastos o retiros a lo que ya cargaste. Revisalo abajo.</p>
+        <p class="ayuda" id="fr-audio" hidden>Al dictar, el navegador puede mandar el audio a su servicio de voz para pasarlo a texto. La app no lo guarda.</p>
+        <div class="acciones" id="fr-opciones" hidden></div>
+      </div>
+
+      <div class="panel">
         <div class="panel-titulo"><h2 id="t-dia">El día</h2><span class="ayuda" id="dia-nombre"></span></div>
         <div class="fila-2">
           <label class="campo">
@@ -108,6 +121,7 @@
   </section>
 </main>
 <script src="comun/pirpinto.js"></script>
+<script src="frase.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
